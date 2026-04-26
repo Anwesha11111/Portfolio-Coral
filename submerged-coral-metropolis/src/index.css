@@ -1,0 +1,172 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 220 60% 4%;
+    --foreground: 190 100% 90%;
+
+    --card: 220 50% 8%;
+    --card-foreground: 190 100% 90%;
+
+    --popover: 220 50% 8%;
+    --popover-foreground: 190 100% 90%;
+
+    --primary: 195 100% 50%;
+    --primary-foreground: 220 60% 4%;
+
+    --secondary: 330 80% 60%;
+    --secondary-foreground: 220 60% 4%;
+
+    --muted: 220 40% 15%;
+    --muted-foreground: 200 30% 55%;
+
+    --accent: 45 100% 60%;
+    --accent-foreground: 220 60% 4%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 200 40% 20%;
+    --input: 200 40% 20%;
+    --ring: 195 100% 50%;
+
+    --radius: 0.75rem;
+
+    /* Coral palette */
+    --coral-systems: 200 100% 55%;
+    --coral-web: 330 80% 65%;
+    --coral-research: 45 100% 55%;
+    --coral-embedded: 150 60% 45%;
+    --coral-ai: 270 70% 60%;
+    --coral-bonus: 15 90% 55%;
+
+    /* Effects */
+    --glow-primary: 0 0 30px hsl(195 100% 50% / 0.4);
+    --glow-strong: 0 0 60px hsl(195 100% 50% / 0.6);
+    --caustic-opacity: 0.08;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Rajdhani', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Orbitron', sans-serif;
+  }
+}
+
+@layer components {
+  .coral-glow-systems {
+    box-shadow: 0 0 20px hsl(var(--coral-systems) / 0.4), 0 0 60px hsl(var(--coral-systems) / 0.15);
+    border-color: hsl(var(--coral-systems) / 0.5);
+  }
+  .coral-glow-web {
+    box-shadow: 0 0 20px hsl(var(--coral-web) / 0.4), 0 0 60px hsl(var(--coral-web) / 0.15);
+    border-color: hsl(var(--coral-web) / 0.5);
+  }
+  .coral-glow-research {
+    box-shadow: 0 0 20px hsl(var(--coral-research) / 0.4), 0 0 60px hsl(var(--coral-research) / 0.15);
+    border-color: hsl(var(--coral-research) / 0.5);
+  }
+  .coral-glow-embedded {
+    box-shadow: 0 0 20px hsl(var(--coral-embedded) / 0.4), 0 0 60px hsl(var(--coral-embedded) / 0.15);
+    border-color: hsl(var(--coral-embedded) / 0.5);
+  }
+  .coral-glow-ai {
+    box-shadow: 0 0 20px hsl(var(--coral-ai) / 0.4), 0 0 60px hsl(var(--coral-ai) / 0.15);
+    border-color: hsl(var(--coral-ai) / 0.5);
+  }
+  .coral-glow-bonus {
+    box-shadow: 0 0 20px hsl(var(--coral-bonus) / 0.4), 0 0 60px hsl(var(--coral-bonus) / 0.15);
+    border-color: hsl(var(--coral-bonus) / 0.5);
+  }
+
+  .text-coral-systems { color: hsl(var(--coral-systems)); }
+  .text-coral-web { color: hsl(var(--coral-web)); }
+  .text-coral-research { color: hsl(var(--coral-research)); }
+  .text-coral-embedded { color: hsl(var(--coral-embedded)); }
+  .text-coral-ai { color: hsl(var(--coral-ai)); }
+  .text-coral-bonus { color: hsl(var(--coral-bonus)); }
+
+  .bg-coral-systems { background-color: hsl(var(--coral-systems) / 0.15); }
+  .bg-coral-web { background-color: hsl(var(--coral-web) / 0.15); }
+  .bg-coral-research { background-color: hsl(var(--coral-research) / 0.15); }
+  .bg-coral-embedded { background-color: hsl(var(--coral-embedded) / 0.15); }
+  .bg-coral-ai { background-color: hsl(var(--coral-ai) / 0.15); }
+  .bg-coral-bonus { background-color: hsl(var(--coral-bonus) / 0.15); }
+
+  .god-ray {
+    background: linear-gradient(
+      180deg,
+      hsl(195 100% 70% / 0.12) 0%,
+      transparent 100%
+    );
+    pointer-events: none;
+  }
+
+  .seafloor-gradient {
+    background: linear-gradient(
+      180deg,
+      hsl(220 60% 4%) 0%,
+      hsl(210 50% 6%) 30%,
+      hsl(200 45% 5%) 60%,
+      hsl(220 55% 3%) 100%
+    );
+  }
+}
+
+/* Caustic animation */
+@keyframes caustic-shift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(-5%, 3%) scale(1.05); }
+  50% { transform: translate(3%, -5%) scale(0.95); }
+  75% { transform: translate(-3%, -3%) scale(1.02); }
+}
+
+@keyframes float-up {
+  0% { transform: translateY(0) translateX(0); opacity: 0.7; }
+  50% { transform: translateY(-50vh) translateX(20px); opacity: 0.4; }
+  100% { transform: translateY(-100vh) translateX(-10px); opacity: 0; }
+}
+
+@keyframes sway {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2deg); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+.animate-caustic {
+  animation: caustic-shift 8s ease-in-out infinite;
+}
+
+.animate-sway {
+  animation: sway 4s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
